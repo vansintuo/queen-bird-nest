@@ -11,8 +11,8 @@ type LanguageOption = {
 }
 
 const LANGUAGES: LanguageOption[] = [
-  { code: "km", label: "Khmer", flag: cambodiaFlag },
   { code: "en", label: "English", flag: unitedFlag },
+  { code: "km", label: "Khmer", flag: cambodiaFlag },
   { code: "cn", label: "Chinese", flag: chinaFlag },
 ]
 

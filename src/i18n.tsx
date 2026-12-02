@@ -730,11 +730,11 @@ type LanguageContextValue = {
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
-const STORAGE_KEY = "queen-language-v2";
+const STORAGE_KEY = "queen-language-v3";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window === "undefined") return "km";
+    if (typeof window === "undefined") return "en";
 
     const stored = window.localStorage.getItem(STORAGE_KEY);
 
@@ -744,8 +744,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
     if (stored === "zh") return "cn";
 
-    // Default language: Khmer
-    return "km";
+    // Default language: English
+    return "en";
   });
 
   useEffect(() => {
