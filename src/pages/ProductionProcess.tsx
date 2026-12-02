@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { ArrowRight, C } from "../shared"
+import { useLanguage } from "../i18n"
 import cleanBirdnest from "../images/grand/clean_birdnest.jpg"
 import houseBird from "../images/process/house_bird.jpg"
 import qualitySelect from "../images/process/quality_select.jpg"
@@ -58,6 +59,7 @@ const STEPS = [
 
 export default function ProductionProcess() {
   const navigate = useNavigate()
+  const { t } = useLanguage()
   const [active, setActive] = useState(0)
 
   const goToStep = (i: number) => {
@@ -75,26 +77,28 @@ export default function ProductionProcess() {
         <div className="pp-container pp-hero-content">
           <p className="pp-breadcrumb">
             <button type="button" onClick={() => navigate("/")}>
-              Home
+              {t("Home")}
             </button>
             <span>/</span>
-            Production Process
+            {t("Production Process")}
           </p>
-          <h1>Production Process</h1>
+          <h1>{t("Production Process")}</h1>
           <p className="pp-hero-subtitle">
-            Carefully selected, hygienically processed, and packed with care —
-            from our habitats to your table.
+            {t(
+              "Carefully selected, hygienically processed, and packed with care — from our habitats to your table.",
+            )}
           </p>
         </div>
       </section>
 
       <section className="pp-steps-intro">
         <div className="pp-container">
-          <p className="pp-label">OUR PRODUCTION PROCESS</p>
-          <h2>Every batch goes through five carefully managed steps.</h2>
+          <p className="pp-label">{t("OUR PRODUCTION PROCESS")}</p>
+          <h2>{t("Every batch goes through five carefully managed steps.")}</h2>
           <p className="pp-intro-copy">
-            Our nests are handled with precision at every stage, cleaned by
-            hand, and checked for quality before they are packed for export.
+            {t(
+              "Our nests are handled with precision at every stage, cleaned by hand, and checked for quality before they are packed for export.",
+            )}
           </p>
           <div className="pp-step-nav">
             {STEPS.map((step, i) => (
@@ -105,7 +109,7 @@ export default function ProductionProcess() {
                 onClick={() => goToStep(i)}
               >
                 <span>{step.num}</span>
-                {step.label}
+                {t(step.label)}
               </button>
             ))}
           </div>
@@ -121,16 +125,16 @@ export default function ProductionProcess() {
               className={`pp-step${i % 2 === 1 ? " reverse" : ""}`}
             >
               <div className="pp-step-image">
-                <img src={step.img} alt={step.alt} />
+                <img src={step.img} alt={t(step.alt)} />
                 <span>{step.num}</span>
               </div>
               <div className="pp-step-copy">
-                <p className="pp-label">{step.label}</p>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
+                <p className="pp-label">{t(step.label)}</p>
+                <h3>{t(step.title)}</h3>
+                <p>{t(step.desc)}</p>
                 <div className="pp-note">
                   <span>◆</span>
-                  {step.note}
+                  {t(step.note)}
                 </div>
               </div>
             </article>
@@ -142,11 +146,15 @@ export default function ProductionProcess() {
         <div className="pp-container pp-cta-inner">
           <div>
             <p className="pp-label">QUEEN BIRD NEST</p>
-            <h2>Discover the Pure Essence of Nature with Our Premium Bird Nests</h2>
-            <p>Experience unmatched quality, safety, and care with every order.</p>
+            <h2>
+              {t("Discover the Pure Essence of Nature with Our Premium Bird Nests")}
+            </h2>
+            <p>
+              {t("Experience unmatched quality, safety, and care with every order.")}
+            </p>
           </div>
           <button type="button" onClick={() => navigate("/#products")}>
-            SHOP NOW <ArrowRight />
+            {t("SHOP NOW")} <ArrowRight />
           </button>
         </div>
       </section>

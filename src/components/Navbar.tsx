@@ -2,14 +2,13 @@ import { useState } from "react"
 import { useNavigate, useLocation } from "react-router"
 import {
   BirdLogo,
-  CartIcon,
   CloseIcon,
   MenuIcon,
-  SearchIcon,
-  UserIcon,
   useScrolled,
   useActiveSection,
 } from "../shared"
+import { useLanguage } from "../i18n"
+import LanguageSwitcher from "./LanguageSwitcher"
 
 const NAV_LINKS = [
   { label: "Home", to: "/", id: "top" },
@@ -27,6 +26,7 @@ export default function Navbar() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const activeSection = useActiveSection(SPY_IDS)
+  const { t } = useLanguage()
 
   const goTo = (to: string) => {
     setOpen(false)
@@ -59,7 +59,13 @@ export default function Navbar() {
     >
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
         <div
-          style={{ display: "flex", alignItems: "center", height: 96, gap: 16 }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            height: 96,
+            gap: 16,
+            position: "relative",
+          }}
         >
           {/* Logo */}
           <button
@@ -105,11 +111,43 @@ export default function Navbar() {
                     transition: "color 0.25s ease, font-weight 0.25s ease",
                   }}
                 >
-                  {label}
+                  {t(label)}
                 </a>
               )
             })}
           </nav>
+
+          <div
+            style={{
+            position: "absolute",
+            right: 0,
+            display: "flex",
+              alignItems: "center",
+              gap: 10,
+            }}
+          >
+            <LanguageSwitcher />
+            <button
+              type="button"
+              className="QUEEN-nav-mobile"
+              aria-label={t(open ? "Close menu" : "Open menu")}
+              aria-expanded={open}
+              onClick={() => setOpen((value) => !value)}
+              style={{
+                display: "none",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 38,
+                height: 38,
+                background: "none",
+                border: "1px solid rgba(184,134,11,0.3)",
+                cursor: "pointer",
+                color: "#000000",
+              }}
+            >
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -142,7 +180,7 @@ export default function Navbar() {
                 cursor: "pointer",
               }}
             >
-              {label}
+              {t(label)}
             </a>
           ))}
         </div>

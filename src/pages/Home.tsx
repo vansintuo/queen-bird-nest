@@ -10,6 +10,7 @@ import {
   SectionLabel,
   GoldButton,
 } from "../shared";
+import { useLanguage } from "../i18n";
 import storyImagePrim from "../images/bird_nest_prim_preview.png";
 import storyImagePrimV2 from "../images/grand/premier_projpg.jpg";
 import storyImagePrimV3 from "../images/grand/premier_image_2.jpg";
@@ -347,6 +348,7 @@ const PROCESS_STEPS_DRY = [
 ];
 
 function Hero() {
+  const { t } = useLanguage();
   return (
     <section
       id="top"
@@ -361,7 +363,7 @@ function Hero() {
     >
       <img
         src={gradeImgA}
-        alt="Premium edible bird's nest"
+        alt={t("Premium edible bird's nest")}
         style={{
           position: "absolute",
           inset: 0,
@@ -398,7 +400,7 @@ function Hero() {
             textTransform: "uppercase",
           }}
         >
-          Premium Edible Bird's Nest
+          {t("Premium Edible Bird's Nest")}
         </p>
         <h1
           style={{
@@ -409,7 +411,7 @@ function Hero() {
             marginBottom: 4,
           }}
         >
-          QUEEN'S
+          {t("QUEEN'S")}
         </h1>
         <h1
           style={{
@@ -418,9 +420,10 @@ function Hero() {
             lineHeight: 1.05,
             color: "#fff",
             marginBottom: 28,
+            marginTop: 28,
           }}
         >
-          White Bird Nest
+          {t("White Bird Nest")}
         </h1>
         <div
           style={{ width: 64, height: 2, background: "#fff", marginBottom: 28 }}
@@ -434,12 +437,9 @@ function Hero() {
             maxWidth: 560,
           }}
         >
-          Queen Bird Nest is committed to providing premium-quality bird’s nest
-          products, with its bird’s nest house strategically located near the
-          natural Tonle Sap, an ideal environment for swiftlets. Our operations
-          are officially recognized by relevant government ministries, and we
-          strictly follow established production standards to ensure product
-          quality, safety, and authenticity.
+          {t(
+            "Queen Bird Nest is committed to providing premium-quality bird’s nest products, with its bird’s nest house strategically located near the natural Tonle Sap, an ideal environment for swiftlets. Our operations are officially recognized by relevant government ministries, and we strictly follow established production standards to ensure product quality, safety, and authenticity.",
+          )}
         </p>
       </div>
     </section>
@@ -447,6 +447,7 @@ function Hero() {
 }
 
 function ProductCard({ p, onSelect }: { p: Product; onSelect: () => void }) {
+  const { t } = useLanguage();
   const [hov, setHov] = useState(false);
   const scale = (p.imageScale ?? 1) * (hov ? 1.06 : 1);
   return (
@@ -468,7 +469,7 @@ function ProductCard({ p, onSelect }: { p: Product; onSelect: () => void }) {
       <div style={{ overflow: "hidden", aspectRatio: "1 / 1.9" }}>
         <img
           src={p.img}
-          alt={p.alt}
+          alt={t(p.alt)}
           loading="lazy"
           style={{
             display: "block",
@@ -490,13 +491,14 @@ function ProductCard({ p, onSelect }: { p: Product; onSelect: () => void }) {
           margin: "16px 0 0",
         }}
       >
-        {p.name}
+        {t(p.name)}
       </h3>
     </button>
   );
 }
 
 function Products({ onSelect }: { onSelect: (timelineYear: string) => void }) {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   return (
     <section ref={ref} style={{ background: C.ivory, padding: "28px 0" }}>
@@ -521,7 +523,7 @@ function Products({ onSelect }: { onSelect: (timelineYear: string) => void }) {
                 marginBottom: 12,
               }}
             >
-              STANDARD PRODUCTS
+              {t("STANDARD PRODUCTS")}
             </h2>
           </div>
         </div>
@@ -658,6 +660,7 @@ const GRADES = [
 
 // Grad Birdnest
 function Grades() {
+  const { language, t } = useLanguage();
   const { ref, visible } = useFadeIn();
   const [active, setActive] = useState(0);
   const [slide, setSlide] = useState(0);
@@ -695,7 +698,7 @@ function Grades() {
                 marginBottom: 8,
               }}
             >
-              OUR PRODUCTS
+              {t("OUR PRODUCTS")}
             </h2>
           </div>
         </div>
@@ -730,7 +733,7 @@ function Grades() {
                   active === i ? "0 8px 28px rgba(184,134,11,0.3)" : "none",
               }}
             >
-              {g.grade}
+              {t(g.grade)}
             </button>
           ))}
         </div>
@@ -776,7 +779,7 @@ function Grades() {
                   >
                     <img
                       src={p.img}
-                      alt={p.alt}
+                      alt={t(p.alt)}
                       loading="lazy"
                       style={{
                         position: "absolute",
@@ -819,7 +822,7 @@ function Grades() {
                     marginBottom: 8,
                   }}
                 >
-                  {grade.products[slide].name.toUpperCase()}
+                  {t(grade.products[slide].name).toUpperCase()}
                 </div>
                 <p
                   style={{
@@ -829,7 +832,7 @@ function Grades() {
                     marginBottom: 14,
                   }}
                 >
-                  {grade.products[slide].desc}
+                  {t(grade.products[slide].desc)}
                 </p>
                 <div
                   style={{
@@ -860,7 +863,7 @@ function Grades() {
                 <>
                   <button
                     onClick={prevProduct}
-                    aria-label="Previous product"
+                    aria-label={t("Previous product")}
                     className="grade-arrow"
                     style={{
                       position: "absolute",
@@ -873,7 +876,7 @@ function Grades() {
                   </button>
                   <button
                     onClick={nextProduct}
-                    aria-label="Next product"
+                    aria-label={t("Next product")}
                     className="grade-arrow"
                     style={{
                       position: "absolute",
@@ -902,7 +905,7 @@ function Grades() {
                     <button
                       key={d}
                       onClick={() => setSlide(d)}
-                      aria-label={`Show product ${d + 1}`}
+                      aria-label={`${t("Show product")} ${d + 1}`}
                       style={{
                         width: slide === d ? 22 : 8,
                         height: 8,
@@ -946,7 +949,7 @@ function Grades() {
                     color: "#000000",
                   }}
                 >
-                  {grade.grade}
+                  {t(grade.grade)}
                 </div>
               </div>
               <h3
@@ -959,7 +962,7 @@ function Grades() {
                   lineHeight: 1.2,
                 }}
               >
-                {grade.title}
+                {t(grade.title)}
               </h3>
               <p
                 style={{
@@ -969,7 +972,7 @@ function Grades() {
                   marginBottom: 28,
                 }}
               >
-                {grade.desc}
+                {t(grade.desc)}
               </p>
               <div
                 style={{
@@ -1007,7 +1010,7 @@ function Grades() {
                     >
                       ✓
                     </div>
-                    {f}
+                    {t(f)}
                   </div>
                 ))}
               </div>
@@ -1029,7 +1032,11 @@ function Grades() {
                     marginBottom: 14,
                   }}
                 >
-                  {total} PRODUCT{total > 1 ? "S" : ""} IN THIS GRADE
+                  {language === "km"
+                    ? `${total} ${t("IN THIS GRADE")}`
+                    : language === "cn"
+                      ? `本等级 ${total} 款产品`
+                      : `${total} PRODUCT${total > 1 ? "S" : ""} IN THIS GRADE`}
                 </div>
                 <div
                   style={{ display: "flex", flexDirection: "column", gap: 8 }}
@@ -1057,7 +1064,7 @@ function Grades() {
                     >
                       <img
                         src={p.img}
-                        alt={p.alt}
+                        alt={t(p.alt)}
                         loading="lazy"
                         style={{
                           width: 40,
@@ -1075,7 +1082,7 @@ function Grades() {
                             letterSpacing: "0.04em",
                           }}
                         >
-                          {truncate(p.name, 22)}
+                          {truncate(t(p.name), 22)}
                         </div>
                         <div
                           style={{
@@ -1597,6 +1604,7 @@ function CertificateCard({
 }
 
 function Certificates() {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   const [preview, setPreview] = useState<(typeof CERTIFICATES)[0] | null>(null);
   const [active, setActive] = useState(0);
@@ -1650,8 +1658,9 @@ function Certificates() {
                 lineHeight: 1.15,
               }}
             >
-              Our Certifications &<br />
-              Quality Standards
+              {t("Our Certifications &")}
+              <br />
+              {t("Quality Standards")}
             </h2>
           </div>
         </div>
@@ -1743,7 +1752,7 @@ function Certificates() {
           >
             <img
               src={activeCert.img}
-              alt={activeCert.alt}
+              alt={t(activeCert.alt)}
               style={{
                 width: "100%",
                 height: "100%",
@@ -1755,7 +1764,7 @@ function Certificates() {
             <button
               type="button"
               onClick={prevCert}
-              aria-label="Previous certificate"
+              aria-label={t("Previous certificate")}
               className="grade-arrow"
               style={{
                 position: "absolute",
@@ -1769,7 +1778,7 @@ function Certificates() {
             <button
               type="button"
               onClick={nextCert}
-              aria-label="Next certificate"
+              aria-label={t("Next certificate")}
               className="grade-arrow"
               style={{
                 position: "absolute",
@@ -1795,7 +1804,7 @@ function Certificates() {
                   key={d}
                   type="button"
                   onClick={() => setActive(d)}
-                  aria-label={`Show certificate ${d + 1}`}
+                  aria-label={`${t("Show certificate")} ${d + 1}`}
                   style={{
                     width: active === d ? 22 : 8,
                     height: 8,
@@ -1828,7 +1837,7 @@ function Certificates() {
                 marginBottom: 18,
               }}
             >
-              100% Certified Cambodia Bird Nests
+              {t("100% Certified Cambodia Bird Nests")}
             </h3>
             <p
               style={{
@@ -1838,8 +1847,9 @@ function Certificates() {
                 marginBottom: 28,
               }}
             >
-              Every batch of our birds nests is carefully inspected and
-              certified to ensure purity, safety, and the highest quality.
+              {t(
+                "Every batch of our birds nests is carefully inspected and certified to ensure purity, safety, and the highest quality.",
+              )}
             </p>
             <button
               type="button"
@@ -1857,7 +1867,7 @@ function Certificates() {
                 cursor: "pointer",
               }}
             >
-              VIEW FULL SIZE
+              {t("VIEW FULL SIZE")}
             </button>
           </div>
         </div>
@@ -1868,7 +1878,7 @@ function Certificates() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={preview.title}
+          aria-label={t(preview.year || preview.badge)}
           onClick={() => setPreview(null)}
           style={{
             position: "fixed",
@@ -1898,7 +1908,7 @@ function Certificates() {
             <button
               type="button"
               onClick={() => setPreview(null)}
-              aria-label="Close preview"
+              aria-label={t("Close preview")}
               style={{
                 position: "absolute",
                 top: 10,
@@ -1926,7 +1936,7 @@ function Certificates() {
             >
               <img
                 src={preview.img}
-                alt={preview.alt || preview.title}
+                alt={t(preview.alt || preview.title)}
                 loading="lazy"
                 style={{
                   width: "100%",
@@ -1956,7 +1966,7 @@ function Certificates() {
                     marginBottom: 4,
                   }}
                 >
-                  {preview.badge}
+                  {t(preview.badge)}
                 </div>
                 <div
                   style={{
@@ -1965,11 +1975,11 @@ function Certificates() {
                     color: "#000000",
                   }}
                 >
-                  {preview.title}
+                  {t(preview.title)}
                 </div>
               </div>
               <div style={{ fontSize: 12, color: "#000000" }}>
-                {preview.year}
+                {t(preview.year)}
               </div>
             </div>
           </div>
@@ -1982,6 +1992,7 @@ function Certificates() {
 }
 
 function OurStory() {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   return (
     <section ref={ref} style={{ background: C.ivory, padding: "28px 0" }}>
@@ -2004,7 +2015,7 @@ function OurStory() {
         >
           <img
             src={storyImagePrimV3}
-            alt="Bird's nest soup"
+            alt={t("Bird's nest soup")}
             loading="lazy"
             style={{
               width: "100%",
@@ -2066,9 +2077,9 @@ function OurStory() {
               marginBottom: 28,
             }}
           >
-            Premium
+            {t("Premium")}
             <br />
-            Packaging
+            {t("Packaging")}
           </h2>
           <p
             style={{
@@ -2079,10 +2090,9 @@ function OurStory() {
               maxWidth: 440,
             }}
           >
-            At QUEEN, we believe the finest bird's nest comes from nature and
-            careful hands. Each nest is ethically harvested from pristine caves,
-            meticulously cleaned and quality-checked to retain its natural
-            nutrients.
+            {t(
+              "At QUEEN, we believe the finest bird's nest comes from nature and careful hands. Each nest is ethically harvested from pristine caves, meticulously cleaned and quality-checked to retain its natural nutrients.",
+            )}
           </p>
           <div
             style={{
@@ -2095,9 +2105,9 @@ function OurStory() {
           >
             {[
               {
-                label: "Premium Packaging",
+                label: t("Premium Packaging"),
                 volume: "80ml",
-                serving: "Per cup",
+                serving: t("Per cup"),
               },
             ].map((s) => (
               <div
@@ -2268,6 +2278,7 @@ const PROCESS_PRIM = [
   },
 ];
 function Process() {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   return (
     <section
@@ -2304,7 +2315,7 @@ function Process() {
               gap: 10,
             }}
           >
-            OUR PROCESS <BirdDecor size={16} opacity={0.8} />
+            {t("OUR PROCESS")} <BirdDecor size={16} opacity={0.8} />
           </p>
           <h2
             style={{
@@ -2314,7 +2325,7 @@ function Process() {
               color: C.goldLight,
             }}
           >
-            From Farm to Cup
+            {t("From Farm to Cup")}
           </h2>
         </div>
         <div
@@ -2375,7 +2386,7 @@ function Process() {
                     textAlign: "center",
                   }}
                 >
-                  {step.label}
+                  {t(step.label)}
                 </div>
                 <p
                   style={{
@@ -2386,7 +2397,7 @@ function Process() {
                     maxWidth: 160,
                   }}
                 >
-                  {step.desc}
+                  {t(step.desc)}
                 </p>
               </div>
               {i < PROCESS_STEPS.length - 1 && (
@@ -2410,6 +2421,7 @@ function Process() {
   );
 }
 function ProcessDrying() {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   return (
     <section
@@ -2446,7 +2458,7 @@ function ProcessDrying() {
               gap: 10,
             }}
           >
-            OUR PROCESS <BirdDecor size={16} opacity={0.8} />
+            {t("OUR PROCESS")} <BirdDecor size={16} opacity={0.8} />
           </p>
           <h2
             style={{
@@ -2456,7 +2468,7 @@ function ProcessDrying() {
               color: C.goldLight,
             }}
           >
-            From Farm to Drying
+            {t("From Farm to Drying")}
           </h2>
         </div>
         <div
@@ -2521,7 +2533,7 @@ function ProcessDrying() {
                     textAlign: "center",
                   }}
                 >
-                  {step.label}
+                  {t(step.label)}
                 </div>
                 <p
                   style={{
@@ -2532,7 +2544,7 @@ function ProcessDrying() {
                     maxWidth: 160,
                   }}
                 >
-                  {step.desc}
+                  {t(step.desc)}
                 </p>
               </div>
               {i < PROCESS_STEPS.length - 1 && (
@@ -3437,8 +3449,9 @@ function ProductArea({
   selectedTimelineYear: string | null;
   onProductSelect: (timelineYear: string) => void;
 }) {
+  const { t } = useLanguage();
   return (
-    <section id="products" aria-label="Products">
+    <section id="products" aria-label={t("Products")}>
       {/* <WhoWeAre /> */}
       <OurStory />
       <Products onSelect={onProductSelect} />
@@ -3449,6 +3462,7 @@ function ProductArea({
 }
 
 function AboutProducts() {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   return (
     <section ref={ref} style={{ background: C.ivory, padding: "28px 0" }}>
@@ -3471,8 +3485,8 @@ function AboutProducts() {
                 marginTop: 16,
               }}
             >
-              Crafted for
-              <span style={{ color: "#000000" }}> a Gift</span>
+              {t("Crafted for")}
+              <span style={{ color: "#000000" }}>{t(" a Gift")}</span>
             </h2>
           </div>
         </div>
@@ -3498,7 +3512,7 @@ function AboutProducts() {
               <div style={{ overflow: "hidden" }}>
                 <img
                   src={product.image}
-                  alt={product.title}
+                  alt={t(product.title)}
                   loading="lazy"
                   style={{
                     width: "100%",
@@ -3518,7 +3532,7 @@ function AboutProducts() {
                     marginBottom: 8,
                   }}
                 >
-                  {product.subtitle.toUpperCase()}
+                  {t(product.subtitle).toUpperCase()}
                 </div>
                 <h3
                   style={{
@@ -3528,10 +3542,10 @@ function AboutProducts() {
                     marginBottom: 12,
                   }}
                 >
-                  {product.title}
+                  {t(product.title)}
                 </h3>
                 <p style={{ fontSize: 14, lineHeight: 1.8, color: "#000000" }}>
-                  {product.description}
+                  {t(product.description)}
                 </p>
               </div>
             </div>
@@ -3579,6 +3593,7 @@ const CONTACTS = [
 ];
 
 function Contact() {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   return (
     <section
@@ -3611,7 +3626,7 @@ function Contact() {
           }}
         >
           <iframe
-            title="QUEEN Showroom Location"
+            title={t("QUEEN Showroom Location")}
             src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d7817.318230214045!2d104.864979!3d11.576277!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDM0JzM0LjYiTiAxMDTCsDUxJzUzLjkiRQ!5e0!3m2!1sen!2skh!4v1794815196458!5m2!1sen!2skh"
             width="100%"
             height="100%"
@@ -3624,7 +3639,7 @@ function Contact() {
             href="https://maps.app.goo.gl/Zq7mc2BtviGMzd2A9"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open QUEEN location in Google Maps"
+            aria-label={t("Open QUEEN location in Google Maps")}
             style={{
               position: "absolute",
               inset: 0,
@@ -3651,7 +3666,7 @@ function Contact() {
                 pointerEvents: "none",
               }}
             >
-              Open in Google Maps ↗
+              {t("Open in Google Maps ↗")}
             </span>
           </a>
         </div>
@@ -3659,7 +3674,7 @@ function Contact() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div>
             <SectionLabel>
-              <span style={{ color: "#000000" }}>GET IN TOUCH</span>
+              <span style={{ color: "#000000" }}>{t("GET IN TOUCH")}</span>
             </SectionLabel>
 
     
@@ -3716,7 +3731,7 @@ function Contact() {
                     marginBottom: 4,
                   }}
                 >
-                  {c.label.toUpperCase()}
+                  {t(c.label).toUpperCase()}
                 </div>
                 <div
                   style={{
@@ -3726,9 +3741,9 @@ function Contact() {
                     marginBottom: 3,
                   }}
                 >
-                  {c.value}
+                  {t(c.value)}
                 </div>
-                <div style={{ fontSize: 12, color: "#000000" }}>{c.sub}</div>
+                <div style={{ fontSize: 12, color: "#000000" }}>{t(c.sub)}</div>
               </div>
             </a>
           ))}
@@ -4043,6 +4058,7 @@ function CompanyStats() {
 }
 
 function CompanyJourney() {
+  const { t } = useLanguage();
   const { ref, visible } = useFadeIn();
   return (
     <section
@@ -4069,13 +4085,14 @@ function CompanyJourney() {
               margin: "20px 0 16px",
             }}
           >
-            From a Simple Idea
+            {t("From a Simple Idea")}
             <br />
-            <span style={{ color: "#000000" }}>to QUEEN</span>
+            <span style={{ color: "#000000" }}>{t("to QUEEN")}</span>
           </h2>
           <p style={{ fontSize: 16, color: "#000000", lineHeight: 1.8 }}>
-            How a family sourcing concern became one of Cambodia's most trusted
-            names in edible bird's nest.
+            {t(
+              "How a family sourcing concern became one of Cambodia's most trusted names in edible bird's nest.",
+            )}
           </p>
         </div>
 
@@ -4104,7 +4121,7 @@ function CompanyJourney() {
                     lineHeight: 1.2,
                   }}
                 >
-                  {item.year}
+                  {t(item.year)}
                 </div>
               </div>
               <div>
@@ -4116,7 +4133,7 @@ function CompanyJourney() {
                     margin: "0 0 12px",
                   }}
                 >
-                  {item.title}
+                  {t(item.title)}
                 </h3>
                 <p
                   style={{
@@ -4126,7 +4143,7 @@ function CompanyJourney() {
                     margin: 0,
                   }}
                 >
-                  {item.text}
+                  {t(item.text)}
                 </p>
               </div>
             </div>

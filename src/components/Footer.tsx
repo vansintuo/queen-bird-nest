@@ -1,4 +1,5 @@
 import { BirdLogo } from "../shared";
+import { useLanguage } from "../i18n";
 import { useState } from "react";
 import isoVerify from "../images/iso_verify.png";
 const PhoneIcon = () => (
@@ -130,6 +131,7 @@ function FooterLink({ to, children, icon }: FooterLinkProps) {
 }
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer style={{ background: "#1C0F07", color: "rgba(255,255,255,0.7)" }}>
       <div
@@ -158,7 +160,7 @@ export default function Footer() {
                 marginBottom: 20,
               }}
             >
-              ISO VERIFIED
+              {t("ISO VERIFIED")}
             </h4>
             <p
               style={{
@@ -169,8 +171,9 @@ export default function Footer() {
                 color: "rgba(255,255,255,0.5)",
               }}
             >
-              Every batch is produced under an audited ISO management system,
-              from farm collection through to cleaning, grading and packing.
+              {t(
+                "Every batch is produced under an audited ISO management system, from farm collection through to cleaning, grading and packing.",
+              )}
             </p>
             <a
               href="#quality"
@@ -180,12 +183,12 @@ export default function Footer() {
                   .getElementById("quality")
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              title="View ISO certification"
+              title={t("View ISO certification")}
               style={{ display: "block", width: "max-content" }}
             >
               <img
                 src={isoVerify}
-                alt="ISO certification"
+                alt={t("ISO certification")}
                 loading="lazy"
                 width="120"
                 height="120"
@@ -204,7 +207,7 @@ export default function Footer() {
                 marginBottom: 20,
               }}
             >
-              QUICK LINKS
+              {t("QUICK LINKS")}
             </h4>
             {[
               { label: "Our Process", to: "/#process" },
@@ -213,7 +216,7 @@ export default function Footer() {
               { label: "The Process", to: "/#process" },
             ].map(({ label, to }) => (
               <FooterLink key={label} to={to}>
-                {label}
+                {t(label)}
               </FooterLink>
             ))}
           </div>
@@ -227,7 +230,7 @@ export default function Footer() {
                 marginBottom: 20,
               }}
             >
-              SOCIAL MEDIA
+              {t("SOCIAL MEDIA")}
             </h4>
             {SOCIALS.map((s) => (
               <FooterLink key={s.label} to={s.url} icon={s.path}>
@@ -245,7 +248,7 @@ export default function Footer() {
                 marginBottom: 20,
               }}
             >
-              CONTACT US
+              {t("CONTACT US")}
             </h4>
             {[
               {
@@ -280,7 +283,7 @@ export default function Footer() {
                         lineHeight: 1.6,
                       }}
                     >
-                      {l}
+                      {t(l)}
                     </div>
                   ))}
                 </div>
@@ -301,7 +304,7 @@ export default function Footer() {
           }}
         >
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.28)" }}>
-            © 2026 QUEEN. All Rights Reserved.
+            {t("© 2026 QUEEN. All Rights Reserved.")}
           </p>
         </div>
       </div>

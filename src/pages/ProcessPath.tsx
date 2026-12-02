@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { ArrowRight, C } from "../shared";
+import { useLanguage } from "../i18n";
 import cleanBirdnest from "../images/grand/clean_birdnest.jpg";
 import {
   farmToCupSteps,
@@ -18,13 +19,16 @@ export default function ProcessPath({
   embedded = false,
 }: ProcessPathProps) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [active, setActive] = useState(0);
   const isCup = variant === "cup";
   const steps: ProcessStep[] = isCup ? farmToCupSteps : farmToDryingSteps;
-  const title = isCup ? "Farm to Cup" : "Farm to Drying";
-  const subtitle = isCup
-    ? "From ethical sourcing to premium packaging — the path behind every cup."
-    : "Checking, selecting, and drying — the path that preserves natural purity.";
+  const title = t(isCup ? "Farm to Cup" : "Farm to Drying");
+  const subtitle = t(
+    isCup
+      ? "From ethical sourcing to premium packaging — the path behind every cup."
+      : "Checking, selecting, and drying — the path that preserves natural purity.",
+  );
 
   const stepId = (i: number) => `path-step-${variant}-${i}`;
 
@@ -44,7 +48,7 @@ export default function ProcessPath({
           <div className="pp-container pp-hero-content">
             <p className="pp-breadcrumb">
               <button type="button" onClick={() => navigate("/")}>
-                Home
+                {t("Home")}
               </button>
               <span>/</span>
               {title}
@@ -84,16 +88,16 @@ export default function ProcessPath({
               className={`pp-step${i % 2 === 1 ? " reverse" : ""}`}
             >
               <div className="pp-step-image">
-                <img src={step.img} alt={step.alt} />
+                <img src={step.img} alt={t(step.alt)} />
                 <span>{step.num}</span>
               </div>
               <div className="pp-step-copy">
-                <p className="pp-label">{step.label}</p>
-                <h3>{step.subtitle}</h3>
-                <p>{step.desc}</p>
+                <p className="pp-label">{t(step.label)}</p>
+                <h3>{t(step.subtitle)}</h3>
+                <p>{t(step.desc)}</p>
                 <div className="pp-note">
                   <span>◆</span>
-                  {step.detail}
+                  {t(step.detail)}
                 </div>
               </div>
             </article>
@@ -107,14 +111,14 @@ export default function ProcessPath({
             <div>
               <p className="pp-label">QUEEN BIRD NEST</p>
               <h2>
-                Discover the Pure Essence of Nature with Our Premium Bird Nests
+                {t("Discover the Pure Essence of Nature with Our Premium Bird Nests")}
               </h2>
               <p>
-                Experience unmatched quality, safety, and care with every order.
+                {t("Experience unmatched quality, safety, and care with every order.")}
               </p>
             </div>
             <button type="button" onClick={() => navigate("/#products")}>
-              SHOP NOW <ArrowRight />
+              {t("SHOP NOW")} <ArrowRight />
             </button>
           </div>
         </section>
